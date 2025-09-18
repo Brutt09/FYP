@@ -1,0 +1,43 @@
+-- Seed small sample aligned to the current model inputs (merchant/location/card can be cosmetic)
+INSERT INTO fraud_detections (
+  transaction_amount,
+  merchant_name,
+  location,
+  card_type,
+  transaction_time,
+  prediction_result,
+  confidence_score,
+  account_balance,
+  ip_address_flag,
+  previous_fraudulent_activity,
+  daily_transaction_count,
+  avg_transaction_amount_7d,
+  failed_transaction_count_7d,
+  card_age,
+  transaction_distance,
+  risk_score,
+  is_weekend,
+  transaction_type,
+  device_type,
+  location_category,
+  merchant_category,
+  authentication_method,
+  features_json,
+  model_action,
+  probabilities,
+  q_values,
+  scaled_indices,
+  model_version
+) VALUES
+-- Non-fraud
+(168.55, 'Groceries Ltd', 'London, UK', 'Visa', NOW() - INTERVAL '30 minutes', 'safe', 0.94,
+  33236.94, 0, 0, 3, 226.85, 2, 51, 1725.64, 0.0504, 0,
+  'Online', 'Laptop', 'London', 'Groceries', 'Biometric',
+  '[168.55,33236.94,0,0,3,226.85,2,51,1725.64,0.0504,0,0,0,1,0,1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,1,0]',
+  0, '{0.9361,0.0639}', '{188.44,185.76}', '{0,1,4,5,6,7,8,9}', 'dqn-best'),
+-- Fraud
+(178.56, 'Electro Hub', 'New York, USA', 'Visa', NOW() - INTERVAL '2 hours', 'fraud', 0.91,
+  62359.52, 0, 0, 4, 491.21, 4, 29, 2159.31, 0.444, 1,
+  'POS', 'Tablet', 'New York', 'Electronics', 'Password',
+  '[178.56,62359.52,0,0,4,491.21,4,29,2159.31,0.444,1,0,0,0,1,0,0,1,0,0,0,0,0,1,0,0,1,0,0,0,1]',
+  1, '{0.08,0.92}', '{185.12,189.77}', '{0,1,4,5,6,7,8,9}', 'dqn-best');
